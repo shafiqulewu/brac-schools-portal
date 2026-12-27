@@ -20,8 +20,8 @@
       --chat--color-primary-shade-50: #d1007c;
       --chat--color-primary-shade-100: #b3006a;
       --chat--color-secondary: #0f172a;
-      --chat--window--width: 400px;
-      --chat--window--height: 580px;
+      --chat--window--width: 370px;
+      --chat--window--height: min(520px, 78vh);    
       --chat--border-radius: 14px;
       --chat--header--background: #ec008c;
       --chat--header--color: #ffffff;
@@ -127,6 +127,29 @@
     .n8n-chat-powered-by,
     .chat-powered-by {
       display: none !important;
+    }
+
+    /* Keep n8n chat window & typing box properly visible */
+    .chat-window-wrapper {
+      bottom: 20px !important;
+      right: 20px !important;
+    }
+
+    .chat-window {
+      max-height: 75vh !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    .chat-body {
+      flex: 1 1 auto !important;
+      overflow-y: auto !important;
+      min-height: 0 !important;
+    }
+
+    .chat-footer {
+      flex: 0 0 auto !important;
+      display: block !important;
     }
   </style>
 </head>
