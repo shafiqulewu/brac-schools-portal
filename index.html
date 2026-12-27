@@ -14,7 +14,7 @@
       --muted: #64748b;
       --border: #e2e8f0;
 
-      /* n8n Chat Colors Only */
+      /* n8n Chat Colors & Safe Size */
       --chat--color-primary: #ec008c;
       --chat--color-primary-shade-50: #d1007c;
       --chat--color-primary-shade-100: #b3006a;
@@ -25,6 +25,10 @@
       --chat--message--user--color: #ffffff;
       --chat--message--bot--background: #f1f5f9;
       --chat--message--bot--color: #0f172a;
+      --chat--window--width: 380px;
+      --chat--window--height: 500px;
+      --chat--textarea--height: 48px;
+      --chat--header--padding: 1rem 1.25rem;
     }
 
     body {
@@ -120,14 +124,21 @@
     .chat-powered-by {
       display: none !important;
     }
-    #n8n-chat {
-  max-width: 960px;
-  height: 520px;
-  margin: 0 auto 3rem;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
-}
+
+    /* Guarantee the floating input box is visible and never clipped */
+    .chat-input {
+      display: flex !important;
+      align-items: center !important;
+      min-height: 52px !important;
+      background: #ffffff !important;
+    }
+
+    .chat-input textarea {
+      color: #0f172a !important;
+      background: #ffffff !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
   </style>
 </head>
 <body>
@@ -138,58 +149,3 @@
 
   <main class="portal-main">
     <section class="grid">
-      <div class="card">
-        <div class="stat-num">1,000</div>
-        <div class="stat-label">School Records in Database</div>
-      </div>
-      <div class="card">
-        <div class="stat-num">Live AI</div>
-        <div class="stat-label">Powered by n8n &amp; MongoDB Atlas</div>
-      </div>
-      <div class="card">
-        <div class="stat-num">Instant</div>
-        <div class="stat-label">Lookup by School ID or Details</div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>How to Use the Chatbot</h2>
-       <div id="n8n-chat"></div>
-      <p>Click the chat bubble in the bottom-right corner and ask about any school record in the database. Here are a few sample queries to try:</p>
-      <ul class="prompt-list">
-        <li>"Give me the details of school BRAC-0042"</li>
-        <li>"Who is the teacher and what is the shift for BRAC-0042?"</li>
-        <li>"Show student breakdown (boys, girls, PWD, ethnic) for BRAC-0100"</li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="portal-footer">
-    BRAC Schools AI Portal &bull; Built by Md. Shafiqul Alam
-  </footer>
-
- 
-  <script type="module">
-    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
-
-    createChat({
-      webhookUrl: 'https://blitz-deprive-cabana.ngrok-free.dev/webhook/2b13aef7-e76f-45e0-8f44-306c579eef5d/chat',
-      mode: 'fullscreen',
-      showWelcomeScreen: false,
-      loadPreviousSession: true,
-      initialMessages: [
-        'Hello! 👋 I am the BRAC Schools Information Assistant.',
-        'Ask me for details about any school by ID (for example: "Give me the details of school BRAC-0042").'
-      ],
-      i18n: {
-        en: {
-          title: 'BRAC Schools Assistant',
-          subtitle: 'Ask about any of our 1,000 schools',
-          getStarted: 'New Conversation',
-          inputPlaceholder: 'Type a school ID or question...',
-        },
-      },
-    });
-  </script>
-</body>
-</html>
