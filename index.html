@@ -120,6 +120,14 @@
     .chat-powered-by {
       display: none !important;
     }
+    #n8n-chat {
+  max-width: 960px;
+  height: 520px;
+  margin: 0 auto 3rem;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
   </style>
 </head>
 <body>
@@ -146,6 +154,7 @@
 
     <section class="card">
       <h2>How to Use the Chatbot</h2>
+       <div id="n8n-chat"></div>
       <p>Click the chat bubble in the bottom-right corner and ask about any school record in the database. Here are a few sample queries to try:</p>
       <ul class="prompt-list">
         <li>"Give me the details of school BRAC-0042"</li>
@@ -159,14 +168,13 @@
     BRAC Schools AI Portal &bull; Built by Md. Shafiqul Alam
   </footer>
 
-  <div id="n8n-chat"></div>
-
+ 
   <script type="module">
     import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
 
     createChat({
       webhookUrl: 'https://blitz-deprive-cabana.ngrok-free.dev/webhook/2b13aef7-e76f-45e0-8f44-306c579eef5d/chat',
-      mode: 'window',
+      mode: 'fullscreen',
       showWelcomeScreen: false,
       loadPreviousSession: true,
       initialMessages: [
