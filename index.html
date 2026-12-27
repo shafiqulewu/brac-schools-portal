@@ -8,36 +8,31 @@
   <style>
     :root {
       --primary: #ec008c;
-      --primary-dark: #c40075;
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
 
-      /* n8n Chat Widget Theme Overrides */
+      /* Only safe color & size variables for n8n Chat */
       --chat--color-primary: #ec008c;
       --chat--color-primary-shade-50: #d1007c;
       --chat--color-primary-shade-100: #b3006a;
       --chat--color-secondary: #0f172a;
-      --chat--window--width: 370px;
-      --chat--window--height: min(520px, 78vh);    
-      --chat--border-radius: 14px;
       --chat--header--background: #ec008c;
       --chat--header--color: #ffffff;
       --chat--message--user--background: #0f172a;
       --chat--message--user--color: #ffffff;
       --chat--message--bot--background: #f1f5f9;
       --chat--message--bot--color: #0f172a;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      --chat--window--width: 360px;
+      --chat--window--height: 500px;
+      --chat--border-radius: 12px;
     }
 
     body {
+      margin: 0;
+      padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -49,11 +44,12 @@
       color: #fff;
       padding: 3.5rem 1.5rem;
       text-align: center;
+      box-sizing: border-box;
     }
 
     header h1 {
       font-size: 2rem;
-      margin-bottom: 0.5rem;
+      margin: 0 0 0.5rem;
     }
 
     header p {
@@ -67,6 +63,7 @@
       max-width: 960px;
       margin: -2rem auto 4rem;
       padding: 0 1.25rem;
+      box-sizing: border-box;
     }
 
     .grid {
@@ -82,6 +79,7 @@
       border-radius: 12px;
       padding: 1.5rem;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      box-sizing: border-box;
     }
 
     .stat-num {
@@ -97,14 +95,15 @@
 
     .card h2 {
       font-size: 1.25rem;
-      margin-bottom: 0.75rem;
+      margin: 0 0 0.75rem;
     }
 
     .prompt-list {
       list-style: none;
+      padding: 0;
       display: grid;
       gap: 0.6rem;
-      margin-top: 0.75rem;
+      margin: 0.75rem 0 0;
     }
 
     .prompt-list li {
@@ -123,35 +122,13 @@
       padding: 1.5rem;
     }
 
-    /* Hide "Powered by n8n" attribution in chat widget */
+    /* Hide "Powered by n8n" attribution */
     .n8n-chat-powered-by,
     .chat-powered-by {
       display: none !important;
     }
-
-    /* Keep n8n chat window & typing box properly visible */
-    .chat-window-wrapper {
-      bottom: 20px !important;
-      right: 20px !important;
-    }
-
-    .chat-window {
-      max-height: 75vh !important;
-      display: flex !important;
-      flex-direction: column !important;
-    }
-
-    .chat-body {
-      flex: 1 1 auto !important;
-      overflow-y: auto !important;
-      min-height: 0 !important;
-    }
-
-    .chat-footer {
-      flex: 0 0 auto !important;
-      display: block !important;
-    }
   </style>
+
 </head>
 <body>
   <header>
