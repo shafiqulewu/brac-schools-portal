@@ -4,31 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BRAC Schools Information Portal</title>
-  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
   <style>
     :root {
       --primary: #ec008c;
+      --primary-dark: #c40075;
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
+    }
 
-      /* n8n Chat Colors & Safe Size */
-      --chat--color-primary: #ec008c;
-      --chat--color-primary-shade-50: #d1007c;
-      --chat--color-primary-shade-100: #b3006a;
-      --chat--color-secondary: #0f172a;
-      --chat--header--background: #ec008c;
-      --chat--header--color: #ffffff;
-      --chat--message--user--background: #0f172a;
-      --chat--message--user--color: #ffffff;
-      --chat--message--bot--background: #f1f5f9;
-      --chat--message--bot--color: #0f172a;
-      --chat--window--width: 380px;
-      --chat--window--height: 500px;
-      --chat--textarea--height: 48px;
-      --chat--header--padding: 1rem 1.25rem;
+    * {
+      box-sizing: border-box;
     }
 
     body {
@@ -119,25 +107,157 @@
       padding: 1.5rem;
     }
 
-    /* Hide "Powered by n8n" attribution */
-    .n8n-chat-powered-by,
-    .chat-powered-by {
-      display: none !important;
+    /* Floating Chat Bubble */
+    #chat-toggle {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-size: 26px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(236, 0, 140, 0.35);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
     }
 
-    /* Guarantee the floating input box is visible and never clipped */
-    .chat-input {
-      display: flex !important;
-      align-items: center !important;
-      min-height: 52px !important;
-      background: #ffffff !important;
+    #chat-toggle:hover {
+      transform: scale(1.06);
+      background: var(--primary-dark);
     }
 
-    .chat-input textarea {
-      color: #0f172a !important;
-      background: #ffffff !important;
-      opacity: 1 !important;
-      visibility: visible !important;
+    /* Floating Chat Window */
+    #chat-widget {
+      position: fixed;
+      bottom: 96px;
+      right: 24px;
+      width: 370px;
+      max-width: calc(100vw - 32px);
+      height: 480px;
+      max-height: calc(100vh - 120px);
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2);
+      border: 1px solid var(--border);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 9998;
+    }
+
+    #chat-widget.open {
+      display: flex;
+    }
+
+    #chat-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    #chat-header h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    #chat-header p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    #chat-close {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    #chat-messages {
+      flex: 1 1 auto;
+      padding: 14px;
+      overflow-y: auto;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    /* Always-Visible Input Bar */
+    #chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    #chat-input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    #chat-input:focus {
+      border-color: var(--primary);
+    }
+
+    #chat-send {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #chat-send:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
   </style>
 </head>
@@ -178,28 +298,90 @@
     BRAC Schools AI Portal &bull; Built by Md. Shafiqul Alam
   </footer>
 
-  <div id="n8n-chat"></div>
+  <!-- Custom Floating Chatbot Widget -->
+  <button id="chat-toggle" aria-label="Open chat">💬</button>
 
-  <script type="module">
-    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+  <div id="chat-widget" role="dialog" aria-label="BRAC Schools Assistant">
+    <div id="chat-header">
+      <div>
+        <h3>BRAC Schools Assistant</h3>
+        <p>Ask about any of our 1,000 schools</p>
+      </div>
+      <button id="chat-close" aria-label="Close chat">&times;</button>
+    </div>
 
-    createChat({
-      webhookUrl: 'https://blitz-deprive-cabana.ngrok-free.dev/webhook/2b13aef7-e76f-45e0-8f44-306c579eef5d/chat',
-      mode: 'window',
-      showWelcomeScreen: false,
-      loadPreviousSession: true,
-      initialMessages: [
-        'Hello! 👋 I am the BRAC Schools Information Assistant.',
-        'Ask me for details about any school by ID (for example: "Give me the details of school BRAC-0042").'
-      ],
-      i18n: {
-        en: {
-          title: 'BRAC Schools Assistant',
-          subtitle: 'Ask about any of our 1,000 schools',
-          getStarted: 'New Conversation',
-          inputPlaceholder: 'Type a school ID or question...',
-        },
-      },
+    <div id="chat-messages">
+      <div class="msg bot">Hello! 👋 I am the BRAC Schools Information Assistant. Ask me for details about any school by ID (for example: "Give me the details of school BRAC-0042").</div>
+    </div>
+
+    <form id="chat-form">
+      <input id="chat-input" type="text" placeholder="Type a school ID or question..." autocomplete="off" required />
+      <button id="chat-send" type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = 'https://blitz-deprive-cabana.ngrok-free.dev/webhook/2b13aef7-e76f-45e0-8f44-306c579eef5d/chat';
+    const sessionId = 'session-' + Math.random().toString(36).slice(2, 11);
+
+    const toggleBtn = document.getElementById('chat-toggle');
+    const closeBtn = document.getElementById('chat-close');
+    const widget = document.getElementById('chat-widget');
+    const messagesEl = document.getElementById('chat-messages');
+    const form = document.getElementById('chat-form');
+    const input = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('chat-send');
+
+    function toggleChat(open) {
+      widget.classList.toggle('open', open);
+      if (open) input.focus();
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      toggleChat(!widget.classList.contains('open'));
+    });
+    closeBtn.addEventListener('click', () => toggleChat(false));
+
+    function addMessage(text, sender) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + sender;
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return div;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      addMessage(text, 'user');
+      input.value = '';
+      sendBtn.disabled = true;
+
+      const loadingMsg = addMessage('Thinking...', 'bot');
+
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'sendMessage',
+            sessionId: sessionId,
+            chatInput: text,
+          }),
+        });
+
+        const data = await res.json();
+        const reply = data.output || data.text || data.response || JSON.stringify(data);
+        loadingMsg.textContent = reply;
+      } catch (err) {
+        loadingMsg.textContent = 'Sorry, could not reach the chatbot server. Make sure n8n and ngrok are running.';
+      } finally {
+        sendBtn.disabled = false;
+        input.focus();
+      }
     });
   </script>
 </body>
