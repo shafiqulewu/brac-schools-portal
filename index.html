@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRAC Schools Information Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #ec008c;
+      --primary-dark: #c40075;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+
+      /* n8n Chat Widget Theme Overrides */
+      --chat--color-primary: #ec008c;
+      --chat--color-primary-shade-50: #d1007c;
+      --chat--color-primary-shade-100: #b3006a;
+      --chat--color-secondary: #0f172a;
+      --chat--window--width: 400px;
+      --chat--window--height: 580px;
+      --chat--border-radius: 14px;
+      --chat--header--background: #ec008c;
+      --chat--header--color: #ffffff;
+      --chat--message--user--background: #0f172a;
+      --chat--message--user--color: #ffffff;
+      --chat--message--bot--background: #f1f5f9;
+      --chat--message--bot--color: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ec008c 0%, #b3006a 100%);
+      color: #fff;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      max-width: 640px;
+      margin: 0 auto;
+      opacity: 0.95;
+      font-size: 1.05rem;
+    }
+
+    main {
+      max-width: 960px;
+      margin: -2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .stat-num {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .prompt-list {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .prompt-list li {
+      background: #fdf2f8;
+      border: 1px solid #fbcfe8;
+      color: #831843;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1.5rem;
+    }
+
+    /* Hide "Powered by n8n" attribution in chat widget */
+    .n8n-chat-powered-by,
+    .chat-powered-by {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BRAC Schools Information Portal</h1>
+    <p>Search and explore details across 1,000 BRAC schools using our AI-powered assistant connected to MongoDB.</p>
+  </header>
+
+  <main>
+    <section class="grid">
+      <div class="card">
+        <div class="stat-num">1,000</div>
+        <div class="stat-label">School Records in Database</div>
+      </div>
+      <div class="card">
+        <div class="stat-num">Live AI</div>
+        <div class="stat-label">Powered by n8n &amp; MongoDB Atlas</div>
+      </div>
+      <div class="card">
+        <div class="stat-num">Instant</div>
+        <div class="stat-label">Lookup by School ID or Details</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>How to Use the Chatbot</h2>
+      <p>Click the chat bubble in the bottom-right corner and ask about any school record in the database. Here are a few sample queries to try:</p>
+      <ul class="prompt-list">
+        <li>"Give me the details of school BRAC-0042"</li>
+        <li>"Who is the teacher and what is the shift for BRAC-0042?"</li>
+        <li>"Show student breakdown (boys, girls, PWD, ethnic) for BRAC-0100"</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    BRAC Schools AI Portal &bull; Built by Md. Shafiqul Alam
+  </footer>
+
+  <div id="n8n-chat"></div>
+
+  <script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+    createChat({
+      webhookUrl: 'YOUR_PRODUCTION_WEBHOOK_URL',
+      mode: 'window',
+      showWelcomeScreen: false,
+      loadPreviousSession: true,
+      initialMessages: [
+        'Hello! 👋 I am the BRAC Schools Information Assistant.',
+        'Ask me for details about any school by ID (for example: "Give me the details of school BRAC-0042").'
+      ],
+      i18n: {
+        en: {
+          title: 'BRAC Schools Assistant',
+          subtitle: 'Ask about any of our 1,000 schools',
+          getStarted: 'New Conversation',
+          inputPlaceholder: 'Type a school ID or question...',
+        },
+      },
+    });
+  </script>
+</body>
+</html>
